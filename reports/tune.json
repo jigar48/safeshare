@@ -1,0 +1,147 @@
+{
+ "set": "tune",
+ "pictures": 60,
+ "kinds": {
+  "face": {
+   "total": 27,
+   "found": 25,
+   "partly": 1,
+   "wrong": 2
+  },
+  "name": {
+   "total": 104,
+   "found": 104,
+   "partly": 0,
+   "wrong": 0
+  },
+  "address": {
+   "total": 44,
+   "found": 44,
+   "partly": 0,
+   "wrong": 0
+  },
+  "phone": {
+   "total": 55,
+   "found": 55,
+   "partly": 0,
+   "wrong": 0
+  },
+  "email": {
+   "total": 15,
+   "found": 15,
+   "partly": 0,
+   "wrong": 0
+  },
+  "birth": {
+   "total": 13,
+   "found": 13,
+   "partly": 0,
+   "wrong": 0
+  },
+  "number": {
+   "total": 45,
+   "found": 45,
+   "partly": 0,
+   "wrong": 0
+  },
+  "code": {
+   "total": 12,
+   "found": 12,
+   "partly": 0,
+   "wrong": 0
+  }
+ },
+ "groups": {
+  "clean": {
+   "pictures": 6,
+   "total": 46,
+   "found": 46,
+   "partly": 0,
+   "wrong": 0,
+   "full": 6
+  },
+  "phone": {
+   "pictures": 6,
+   "total": 25,
+   "found": 25,
+   "partly": 0,
+   "wrong": 0,
+   "full": 6
+  },
+  "tilted": {
+   "pictures": 6,
+   "total": 35,
+   "found": 35,
+   "partly": 0,
+   "wrong": 0,
+   "full": 6
+  },
+  "dark": {
+   "pictures": 6,
+   "total": 38,
+   "found": 38,
+   "partly": 0,
+   "wrong": 0,
+   "full": 6
+  },
+  "blurry": {
+   "pictures": 6,
+   "total": 31,
+   "found": 31,
+   "partly": 0,
+   "wrong": 1,
+   "full": 6
+  },
+  "folded": {
+   "pictures": 6,
+   "total": 46,
+   "found": 46,
+   "partly": 0,
+   "wrong": 0,
+   "full": 6
+  },
+  "small": {
+   "pictures": 6,
+   "total": 45,
+   "found": 45,
+   "partly": 0,
+   "wrong": 0,
+   "full": 6
+  },
+  "busy": {
+   "pictures": 6,
+   "total": 26,
+   "found": 26,
+   "partly": 0,
+   "wrong": 0,
+   "full": 6
+  },
+  "nothing": {
+   "pictures": 6,
+   "total": 0,
+   "found": 0,
+   "partly": 0,
+   "wrong": 0,
+   "full": 6
+  },
+  "faces": {
+   "pictures": 6,
+   "total": 23,
+   "found": 21,
+   "partly": 1,
+   "wrong": 1,
+   "full": 4
+  }
+ },
+ "total": {
+  "total": 315,
+  "found": 313,
+  "partly": 1,
+  "wrong": 2
+ },
+ "words": 1682,
+ "wordsCovered": 44,
+ "picturesFullyCovered": 58,
+ "flawless": 56,
+ "seconds": null
+}

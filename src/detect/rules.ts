@@ -23,8 +23,14 @@ export function findPrivateText(lines: Line[]): Found[] {
 export function makeRows(lines: Line[]): Row[] {
   if (!lines.length) return [];
   // Work in the direction the text runs, so a tilted page still has straight rows.
-  const angles = lines.filter((l) => l.w > l.h * 3).map((l) => l.angle).sort((a, b) => a - b);
-  const tilt = angles.length ? angles[angles.length >> 1] : 0, c = Math.cos(tilt), s = Math.sin(tilt);
+  // Take the direction shared by most of the text, by size, so scraps in the background don't count for much.
+  const long = lines.filter((l) => l.w > l.h * 3);
+  let tilt = 0, most = 0;
+  for (const l of long) {
+    const near = long.filter((o) => Math.abs(o.angle - l.angle) < 0.06), size = near.reduce((n, o) => n + o.w * o.h, 0);
+    if (size > most) { most = size; tilt = near.reduce((n, o) => n + o.angle * o.w * o.h, 0) / size; }
+  }
+  const c = Math.cos(tilt), s = Math.sin(tilt);
   const placed = lines.map((line) => ({ line, u: line.x * c + line.y * s, v: line.y * c - line.x * s })).sort((a, b) => a.u - a.line.w / 2 - (b.u - b.line.w / 2));
   const groups: (typeof placed)[] = [];
   for (const p of placed) {
@@ -255,6 +261,10 @@ function names(row: Row): Hit[] {
     const w = m[0].split(" ");
     if (w.every((x) => cap(x) && !isWord(x) && (isFirst(x) || isLast(x))) && !out.some((h) => h.start < m.index! + m[0].length && h.end > m.index!)) out.push({ row, kind: "name", start: m.index!, end: m.index! + m[0].length, reason: "Looks like a full name" });
   }
+  // A name right before a phone number or email, as in "Questions? Mei Lin Chow, 555 0123".
+  for (const m of all(new RegExp(String.raw`(?<!\p{L})${WORD}(?: ${WORD}){1,3}(?=,? ?(?:\(?\+?\d[\d ().\-]{6}|\S+@))`, "u"), row.text))
+    if (!out.some((h) => h.start < m.index! + m[0].length && h.end > m.index!) && m[0].split(" ").every((x) => cap(x) && !isWord(x) && !STREET.test(x)) && m[0].split(" ").some((x) => isFirst(x) || isLast(x)))
+      out.push({ row, kind: "name", start: m.index!, end: m.index! + m[0].length, reason: "Name before contact details" });
   // "RAMAN, Priya"
   for (const m of all(new RegExp(String.raw`(?<![\p{L}\d])(${WORD}), ?(${WORD})(?!\p{L})`, "u"), row.text))
     if (isFirst(m[2]) && !isWord(m[1]) && !isWordy(m[2]) && /^[\p{Lu}'’\-]+$/u.test(m[1])) out.push({ row, kind: "name", start: m.index!, end: m.index! + m[0].length, reason: "Surname and first name" });
@@ -335,12 +345,12 @@ function addresses(rows: Row[]): Hit[] {
   for (const c of cells) {
     if (has(c)) continue;
     const s = cellText(c), z = s.match(ZIP);
-    if (z) add(c, z.index!, z.index! + z[0].trimEnd().length, "Town and postcode");
     const l = s.match(/^\s*(?:(?:home|postal|mailing|street|billing|shipping|delivery|current|permanent)\s*)?(?:address|residence)\s*[:.]?\s*/i);
     if (l) {
       const value = s.length - l[0].length > 5 ? { c, from: l[0].length } : (() => { const r = c.row.cells[c.row.cells.indexOf(c) + 1] ?? below(rows, c); return r && { c: r, from: 0 }; })();
       if (value && !has(value.c) && /\d/.test(cellText(value.c)) && !/@/.test(cellText(value.c))) add(value.c, value.from, value.c.end - value.c.start, "Text next to an address label");
     }
+    if (z && !has(c)) add(c, z.index!, z.index! + z[0].trimEnd().length, "Town and postcode");
   }
   return out;
 }

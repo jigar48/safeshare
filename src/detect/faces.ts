@@ -4,7 +4,9 @@ import type { Found } from "../types";
 
 interface Face { x: number; y: number; w: number; h: number; score: number }
 
-const SURE = 0.7;
+// Chosen on the tuning set. A missed face is worse than one box too many.
+const SURE = 0.65;
+const TINY = 8; // Pixels. Smaller than this, nobody can be recognised, and leaves start to look like faces.
 
 async function look(model: ort.InferenceSession, bitmap: ImageBitmap, sx: number, sy: number, sw: number, sh: number, k: number): Promise<Face[]> {
   const iw = Math.max(1, Math.round(sw * k)), ih = Math.max(1, Math.round(sh * k)), w = Math.ceil(iw / 32) * 32, h = Math.ceil(ih / 32) * 32;
@@ -20,6 +22,7 @@ async function look(model: ort.InferenceSession, bitmap: ImageBitmap, sx: number
       const score = Math.sqrt(Math.min(1, Math.max(0, cls[i])) * Math.min(1, Math.max(0, obj[i])));
       if (score < SURE) continue;
       const bw = Math.exp(box[i * 4 + 2]) * s, bh = Math.exp(box[i * 4 + 3]) * s;
+      if (bw / k < TINY) continue;
       const cx = ((i % cols) + box[i * 4]) * s, cy = (Math.floor(i / cols) + box[i * 4 + 1]) * s;
       faces.push({ x: sx + (cx - bw / 2) / k, y: sy + (cy - bh / 2) / k, w: bw / k, h: bh / k, score });
     }
