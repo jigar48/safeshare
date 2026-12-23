@@ -1,0 +1,153 @@
+{
+ "set": "final",
+ "pictures": 122,
+ "kinds": {
+  "face": {
+   "total": 62,
+   "found": 53,
+   "partly": 2,
+   "wrong": 19
+  },
+  "name": {
+   "total": 202,
+   "found": 163,
+   "partly": 0,
+   "wrong": 13
+  },
+  "address": {
+   "total": 48,
+   "found": 43,
+   "partly": 5,
+   "wrong": 0
+  },
+  "phone": {
+   "total": 49,
+   "found": 43,
+   "partly": 6,
+   "wrong": 0
+  },
+  "email": {
+   "total": 30,
+   "found": 29,
+   "partly": 1,
+   "wrong": 0
+  },
+  "birth": {
+   "total": 26,
+   "found": 24,
+   "partly": 0,
+   "wrong": 0
+  },
+  "number": {
+   "total": 64,
+   "found": 47,
+   "partly": 5,
+   "wrong": 5
+  },
+  "code": {
+   "total": 23,
+   "found": 22,
+   "partly": 0,
+   "wrong": 0
+  }
+ },
+ "groups": {
+  "clean": {
+   "pictures": 12,
+   "total": 55,
+   "found": 47,
+   "partly": 3,
+   "wrong": 2,
+   "full": 7
+  },
+  "phone": {
+   "pictures": 12,
+   "total": 52,
+   "found": 46,
+   "partly": 1,
+   "wrong": 0,
+   "full": 8
+  },
+  "tilted": {
+   "pictures": 12,
+   "total": 61,
+   "found": 51,
+   "partly": 1,
+   "wrong": 3,
+   "full": 6
+  },
+  "dark": {
+   "pictures": 12,
+   "total": 56,
+   "found": 49,
+   "partly": 2,
+   "wrong": 9,
+   "full": 7
+  },
+  "blurry": {
+   "pictures": 12,
+   "total": 55,
+   "found": 43,
+   "partly": 4,
+   "wrong": 3,
+   "full": 6
+  },
+  "folded": {
+   "pictures": 12,
+   "total": 55,
+   "found": 47,
+   "partly": 1,
+   "wrong": 1,
+   "full": 6
+  },
+  "small": {
+   "pictures": 12,
+   "total": 58,
+   "found": 48,
+   "partly": 2,
+   "wrong": 2,
+   "full": 7
+  },
+  "busy": {
+   "pictures": 12,
+   "total": 56,
+   "found": 49,
+   "partly": 3,
+   "wrong": 2,
+   "full": 7
+  },
+  "nothing": {
+   "pictures": 14,
+   "total": 0,
+   "found": 0,
+   "partly": 0,
+   "wrong": 3,
+   "full": 14
+  },
+  "faces": {
+   "pictures": 12,
+   "total": 56,
+   "found": 44,
+   "partly": 2,
+   "wrong": 12,
+   "full": 5
+  }
+ },
+ "total": {
+  "total": 504,
+  "found": 424,
+  "partly": 19,
+  "wrong": 37
+ },
+ "words": 3054,
+ "wordsCovered": 54,
+ "picturesFullyCovered": 73,
+ "flawless": 65,
+ "seconds": {
+  "median": 3.3,
+  "slowest": 7.9,
+  "p90": 4.9,
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+  "cores": 4
+ }
+}
