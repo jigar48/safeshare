@@ -191,6 +191,7 @@ if __name__ == "__main__":
             img = cv2.imread(str(HERE / "photos" / s["file"]))
             cv2.imwrite(str(OUT / f"{name}.jpg"), img, [cv2.IMWRITE_JPEG_QUALITY, 88])
             answers.append({"id": name, "group": group, "size": [img.shape[1], img.shape[0]], "words": [],
-                            "items": [{"kind": "face", "text": "", "parts": [np.round(oval(b)).astype(int).ravel().tolist()]} for b in s["faces"]]})
+                            "items": [{"kind": "face", "text": "", "parts": [np.round(oval(b)).astype(int).ravel().tolist()]} for b in s["faces"]] +
+                            [{"kind": "name", "text": n["text"], "parts": [np.round(grid(n["box"])).astype(int).ravel().tolist()]} for n in s["names"]]})
     (OUT / "answers.json").write_text("[\n" + ",\n".join(json.dumps(a, ensure_ascii=False, separators=(",", ":")) for a in answers) + "\n]\n")
     print(len(answers), "pictures,", sum(len(a["items"]) for a in answers), "private details")

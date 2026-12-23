@@ -20,7 +20,7 @@ const wordy = new Set(`will may mark grant rose art bill dale dean drew faith ho
  thank welcome open closed sales service services support help info contact call visit online web site net com org page pages
  medical health dental clinic hospital care therapy pharmacy trust group ltd inc llc limited company corporation
  monday tuesday wednesday thursday friday saturday sunday january february march july september october november december jan feb mar apr jun jul aug sep sept oct nov dec
- maker makers dates sin invoice issued menu receipt order orders statement receipts number numbers no see say way ways fair free fast ready special ticket pass seat row section level class`.split(/\s+/));
+ maker makers dates sin invoice issued menu receipt order orders dob ssn mrn nhs iban tel fax mob ref qty exp id statement receipts number numbers no see say way ways fair free fast ready special ticket pass seat row section level class`.split(/\s+/));
 
 const plain = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z']/g, "");
 

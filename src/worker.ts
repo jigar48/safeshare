@@ -38,7 +38,7 @@ async function handle({ id, bitmap }: Request) {
     c.drawImage(bitmap, 0, 0);
     const codes = await findCodes(c.getImageData(0, 0, bitmap.width, bitmap.height));
     say({ id, type: "step", text: "Finding text" });
-    const long = Math.max(bitmap.width, bitmap.height), boxes = await findText(m.text, bitmap, Math.min(2048, Math.max(960, long)));
+    const long = Math.max(bitmap.width, bitmap.height), boxes = await findText(m.text, bitmap, Math.min(1600, Math.max(960, long)));
     let shown = -1;
     const lines = await readText(m.text, bitmap, boxes, (d) => { const p = Math.round(d * 10) * 10; if (p !== shown) { shown = p; say({ id, type: "step", text: `Reading text, ${p}%` }); } });
     say({ id, type: "done", found: [...faces, ...findPrivateText(lines), ...codes], lines, ms: performance.now() - start });

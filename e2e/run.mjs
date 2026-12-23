@@ -11,18 +11,19 @@ import { JPEG_SECRETS, PDF_SECRETS, secretPdf, withHiddenData } from "./files.mj
 const dir = mkdtempSync(join(tmpdir(), "safeshare-")), site = await preview({ preview: { port: 4270, strictPort: true }, logLevel: "error" }), url = "http://localhost:4270/safeshare/";
 
 /* Everything the browser sends goes through this proxy, whichever page, worker or service worker sends it. */
-const log = [];
+const log = [], ever = new Set();
 let online = true;
 const proxy = createServer((req, res) => {
   const entry = { method: req.method, url: req.url, host: new URL(req.url).host, body: 0 };
   log.push(entry);
+  ever.add(entry.host);
   if (!online) { req.socket.destroy(); return; }
   const out = request(req.url, { method: req.method, headers: req.headers }, (r) => { res.writeHead(r.statusCode, r.headers); r.pipe(res); });
   out.on("error", () => res.destroy());
   req.on("data", (d) => { entry.body += d.length; });
   req.pipe(out);
 });
-proxy.on("connect", (req, socket) => { log.push({ method: "CONNECT", url: req.url, host: req.url, body: 0 }); socket.destroy(); });
+proxy.on("connect", (req, socket) => { ever.add(req.url); log.push({ method: "CONNECT", url: req.url, host: req.url, body: 0 }); socket.destroy(); });
 proxy.on("upgrade", (req, socket) => { log.push({ method: "UPGRADE", url: req.url, host: req.headers.host, body: 0 }); socket.destroy(); });
 await new Promise((ok) => proxy.listen(4271, ok));
 
@@ -188,8 +189,9 @@ test("phone: tap to add, drag to move, tap to remove, and nothing runs off the s
   await touch("touchStart", x, y); for (let i = 1; i <= 6; i++) await touch("touchMove", x - i * 10, y); await touch("touchEnd");
   const after = (await boxes(page)).find((b) => b.kind === "manual");
   assert.ok(after.x < before.x - 50, "the box did not follow the finger");
+  await page.waitForTimeout(400); // A person cannot tap again faster than this.
   await page.locator("#bubble button").tap();
-  assert.equal((await boxes(page)).length, start);
+  await page.waitForFunction((n) => document.querySelectorAll(".box").length === n, start, { timeout: 5000 });
 });
 
 test("samples open in one click", async () => {
@@ -224,6 +226,8 @@ test("it works with the internet off after the first visit", async () => {
     await saved(page);
   } finally { online = true; }
 });
+
+test("from the first test to the last, the browser contacted only this site", async () => { await fresh(); assert.deepEqual([...ever], ["localhost:4270"]); });
 
 const only = process.argv[2];
 let failed = 0;

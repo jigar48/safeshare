@@ -32,7 +32,7 @@ names.forEach((doc, j) => cases.push({ look: looks[j % looks.length], group: "no
 
 for (const [n, c] of cases.entries()) {
   const r = random(c.seed), pool = POOLS[set], jobs = [];
-  const p = (kind, text) => `<span data-p="${kind}" data-g="${jobs.length}-${Math.random()}">${text.replace(/\n/g, "<br>")}</span>`;
+  const p = (kind, text) => `<span data-p="${kind}" data-g="${jobs.length}-${Math.random()}">${text.replace(/</g, "&lt;").replace(/\n/g, "<br>")}</span>`;
   const code = (format, text, w, h = w) => { jobs.push([format, text]); return `<img data-p="code" data-job="${jobs.length - 1}" style="width:${w}px;height:${h}px;vertical-align:middle">`; };
   const face = (w, h) => {
     if (!portraits.length) return `<div style="width:${w}px;height:${h}px;background:#99a"></div>`;
