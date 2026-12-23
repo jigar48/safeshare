@@ -11,7 +11,7 @@ Built by **Jigar Prajapati** | [Portfolio](https://jigar48.github.io/automatewit
 
 [![Boxes appear on a desk photo, a missed signature is covered by hand, and everything turns solid black](docs/demo.gif)](docs/safeshare-demo.mp4)
 
-**[Watch the full demo (@SECONDS@ seconds, with music)](docs/safeshare-demo.mp4).** The app is recorded at real speed.
+**[Watch the full demo (82 seconds, with music)](docs/safeshare-demo.mp4).** The app is recorded at real speed; the preview above is sped up.
 
 ## What it finds
 
@@ -26,7 +26,55 @@ Built by **Jigar Prajapati** | [Portfolio](https://jigar48.github.io/automatewit
 
 ## Measured results
 
-@RESULTS@
+**It found 424 of 504 private details (84%)** in 122 pictures it had never seen. It missed 80 and drew 37 wrong boxes. This is the first and only run on this set ([full report with every mistake](reports/final.md)).
+
+| Type | Private details | Found | Missed | Of those, partly covered | Wrongly covered |
+|---|---|---|---|---|---|
+| Faces | 62 | 53 (85%) | 9 | 2 | 19 |
+| Names | 202 | 163 (81%) | 39 | 0 | 13 |
+| Addresses | 48 | 43 (90%) | 5 | 5 | 0 |
+| Phone numbers | 49 | 43 (88%) | 6 | 6 | 0 |
+| Emails | 30 | 29 (97%) | 1 | 1 | 0 |
+| Birth dates | 26 | 24 (92%) | 2 | 0 | 0 |
+| Card, bank and ID numbers | 64 | 47 (73%) | 17 | 5 | 5 |
+| QR codes and barcodes | 23 | 22 (96%) | 1 | 0 | 0 |
+| **All** | **504** | **424 (84%)** | **80** | **19** | **37** |
+
+| | |
+|---|---|
+| Pictures where every private detail was found | 59 of 108 |
+| Pictures with nothing private, left alone | 11 of 14 |
+| Ordinary words covered by mistake | 54 of 3,054 (1.8%) |
+| Time per picture | 3.3 seconds in the middle, 7.9 at most, on a 4-core server processor |
+
+<details><summary>Results by kind of picture</summary>
+
+| Picture | Pictures | Found | Wrongly covered | Pictures with every detail found |
+|---|---|---|---|---|
+| Clean scans | 12 | 47 of 55 (85%) | 2 | 7 |
+| Phone photos | 12 | 46 of 52 (88%) | 0 | 8 |
+| Tilted | 12 | 51 of 61 (84%) | 3 | 6 |
+| Dark | 12 | 49 of 56 (88%) | 9 | 7 |
+| Blurry | 12 | 43 of 55 (78%) | 3 | 6 |
+| Folded | 12 | 47 of 55 (85%) | 1 | 6 |
+| Small text | 12 | 48 of 58 (83%) | 2 | 7 |
+| Busy background | 12 | 49 of 56 (88%) | 2 | 7 |
+| Several faces | 12 | 44 of 56 (79%) | 12 | 5 |
+| Nothing private | 14 | nothing to find | 3 | - |
+
+</details>
+
+**On the pictures I tuned it with, it scored 99%** ([report](reports/tune.md)). The drop to 84% is the reason to keep a separate set. The usual misses:
+
+- **Names on ID cards and passports**, where the label sits above the name in small print, or has a number instead of a word.
+- **Driver licence and employee numbers** with no label it knows.
+- **The "1-" before 1-800 numbers.** The rest of the number is covered, but a partly covered detail counts as missed.
+- **First names alone**, such as a signature on a postcard, and names that are not on its lists.
+- **Small, blurred or half-hidden faces.** In dark pictures it sometimes sees faces that aren't there.
+
+I left these as they are. Fixing them after seeing the answers would make the 84% untrue for this version.
+
+**How the test was made.** The documents are drawn by code, with invented details, so every answer is known. The document photos are simulated: tilt, shadow, blur, folds, noise and busy tables are added by code. The several-faces group uses 12 real photos whose faces were marked by Open Images annotators, plus three name badges I marked by hand. The answers were saved in the [commit before the run](https://github.com/jigar48/safeshare/commit/b462f37). A detail counts as found only when boxes cover at least 95% of its length, or 90% of a face or code. I wrote the test and the app, so real pictures may well score lower.
 
 ## Privacy
 
@@ -57,13 +105,13 @@ flowchart LR
   H --> I[New file with solid blocks]
 ```
 
-After the first visit the site is kept on your device, so it also works without internet. The first visit downloads about @MB@ MB.
+After the first visit the site is kept on your device, so it also works without internet. The first visit downloads about 45 MB.
 
 **Stack:** TypeScript, Vite, ONNX Runtime Web, ZXing, PDF.js, a web worker and a service worker. No framework and no paid service.
 
 ## Limits to know about
 
-- **It misses things.** Look at the whole picture yourself before you share it.
+- **It misses things**, about one detail in six in my test. Look at the whole picture yourself before you share it.
 - **Built for English and Latin letters.** Address patterns cover the US and UK. Names from anywhere can be missed when they are not on the name lists.
 - **It does not understand meaning.** "My neighbour the dentist" can identify someone, and no box will appear.
 - **Not covered automatically:** signatures, number plates, screens seen at an angle, tattoos, uniforms, places.

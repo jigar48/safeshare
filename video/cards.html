@@ -13,9 +13,9 @@
 #facts strong{display:block;font-size:210px;font-weight:780;letter-spacing:-9px;line-height:1.05}
 #small{top:735px;font-size:38px;line-height:1.55}#small .credit{font-weight:700;margin-top:26px}
 #cap{position:absolute;inset:0 auto auto 0;width:1440px;height:90px;display:none;align-items:center;padding:0 40px;font-size:28px;font-weight:620;background:#16181d;color:#fff}
-body.thumb #paper{left:auto;right:90px;top:110px;width:890px;height:860px;padding:56px 64px;font-size:50px;transform:rotate(3deg)!important}
+body.thumb #paper{left:auto;right:90px;top:190px;width:890px;height:700px;padding:56px 64px;font-size:50px;transform:rotate(3deg)!important}
 body.thumb #brand{left:90px;right:auto;top:120px;gap:22px}body.thumb #brand svg{width:100px}body.thumb #word{font-size:100px;letter-spacing:-4px}
-body.thumb #tag{left:90px;right:auto;top:330px;text-align:left;font-size:124px;line-height:1.05;letter-spacing:-5px;font-weight:780;width:800px}
+body.thumb #tag{left:90px;right:auto;top:310px;text-align:left;font-size:128px;line-height:1.08;letter-spacing:-5px;font-weight:780;width:800px;white-space:pre-line}
 body.thumb #small{left:90px;right:auto;top:890px;text-align:left;font-size:42px;font-weight:600}
 </style>
 <div id="stage">
@@ -35,7 +35,7 @@ window.seek = (kind, t) => {
   const thumb = kind === "thumb";
   document.body.className = kind;
   $("#paper").style.display = kind === "outro" ? "none" : ""; $("#facts").style.display = kind === "outro" ? "" : "none"; $("#small").style.display = kind === "intro" ? "none" : "";
-  if (thumb) { cover(99); for (const s of ["#paper", "#brand", "#tag", "#small"]) $(s).style.opacity = 1; $("#small").textContent = "AI that runs on your own device"; return; }
+  if (thumb) { cover(99); $("#tag").textContent = "Hide what\u0027s\nprivate.\nShare the rest."; for (const s of ["#paper", "#brand", "#tag", "#small"]) $(s).style.opacity = 1; $("#small").textContent = "AI that runs on your own device"; return; }
   if (kind === "intro") { const up = p(t, 0, .7), gone = clamp((t - 3.900) / .35); show($("#paper"), up * (1 - gone), 90 * (1 - up) - 60 * gone); cover(t); logo(t, 4.200); }
   else { const o = p(t, .2, .8) * (1 - clamp((t - 3.600) / .3)); show($("#facts"), o, 0); logo(t, 3.900); const q = p(t, 5.200, 5.800); show($("#small"), q, 20 * (1 - q)); }
 };
@@ -62,6 +62,6 @@ window.netlog = ({ total, outside, posts, body, rows }) => {
   for (const [v, l] of [[total, "requests in all"], [outside, "to any other site"], [posts, "that send data (POST, PUT)"], [body, "bytes of data sent in them"]]) { const d = el("div", l); d.prepend(el("b", v)); nums.append(d); }
   head.append(el("th", "Method"), el("th", "Address"), el("th", "Data sent")); table.append(head);
   for (const r of rows) { const tr = el("tr", ""); tr.append(el("td", r.method), el("td", r.url), el("td", `${r.body} bytes`)); table.append(tr); }
-  n.replaceChildren(el("h1", "Every request the browser made during this video"), nums, table);
+  n.replaceChildren(el("h1", "Every request since the app was opened"), nums, table);
 };
 </script>

@@ -126,24 +126,25 @@ async function recordApp() {
   await sleep(2200);
   await click(p.locator("#kinds li button").nth(1));
   await sleep(1500);
-  await p.locator("#side, #kinds").first().hover();
   await go(p.locator("#kinds label", { hasText: "Card" }));
   await sleep(1700);
 
-  // The signature on the letter, as shares of the sample picture.
-  const sign = { x: 0.108, y: 0.79, w: 0.135, h: 0.066 };
-  const px = [(sign.x + sign.w / 2) * 2400, (sign.y + sign.h / 2) * 1600];
-  if (found.some((b) => Math.abs(b.x - px[0]) < b.w / 2 && Math.abs(b.y - px[1]) < b.h / 2)) throw new Error("The signature is covered already, so the caption would be untrue.");
-  const r = await p.locator(".page").first().boundingBox();
-  await say("It missed the signature. It does not look for those");
-  await glide(r.x + r.width * (sign.x + sign.w + 0.02), r.y + r.height * (sign.y + sign.h));
-  await sleep(2300);
-  await say("So cover it by hand: just drag a box");
-  await glide(r.x + r.width * sign.x, r.y + r.height * sign.y);
-  await p.mouse.down();
-  await glide(r.x + r.width * (sign.x + sign.w), r.y + r.height * (sign.y + sign.h), 45);
-  await p.mouse.up();
-  await sleep(1700);
+  // Three things the AI does not find in this sample, in pixels: the signature, the licence number and a short phone number.
+  const missed = [[268, 1192, 600, 1330], [1636, 222, 1880, 292], [1150, 796, 1366, 886]];
+  for (const [x0, y0, x1, y1] of missed) if (found.some((b) => Math.abs(b.x - (x0 + x1) / 2) < b.w / 2 && Math.abs(b.y - (y0 + y1) / 2) < b.h / 2)) throw new Error("A missed detail is covered already, so the caption would be untrue.");
+  const r = await p.locator(".page").first().boundingBox(), at = (px, py) => [r.x + r.width * px / 2400, r.y + r.height * py / 1600];
+  await say("It missed three: the signature, the licence number and a short phone number");
+  for (const [, , x1, y1] of missed) { await glide(...at(x1 + 12, y1 + 4)); await sleep(850); }
+  await say("So cover them by hand: just drag a box");
+  for (const [n, [x0, y0, x1, y1]] of missed.entries()) {
+    await glide(...at(x0, y0), n ? 24 : 30);
+    await p.mouse.down();
+    await glide(...at(x1, y1), n ? 26 : 40);
+    await p.mouse.up();
+    await sleep(500);
+  }
+  if ((await p.$$(".box")).length !== found.length + 3) throw new Error("The three boxes were not added.");
+  await sleep(500);
   await say("Solid blocks, never blur. The pixels underneath are gone from the saved copy");
   await click(p.locator("#preview"));
   await sleep(3400);
@@ -178,9 +179,17 @@ async function recordApp() {
   await done();
   await sleep(700);
   if (await p.getAttribute("#edit", "data-state") !== "done" || !(await p.locator(".box").count())) throw new Error("It did not work offline.");
-  await say("Four faces, found with no connection".replace("Four", { 3: "Three", 4: "Four", 5: "Five" }[await p.$$eval(".box", (l) => l.filter((b) => JSON.parse(b.dataset.box).kind === "face").length)] ?? "All"));
+  // This sample gets one wrong box, on a hand. Show it being taken away.
+  const faces = await p.$$eval(".box", (l) => l.map((b, i) => ({ i, ...JSON.parse(b.dataset.box) })).filter((b) => b.kind === "face")), wrong = faces.filter((b) => b.y > 400);
+  if (faces.length !== 5 || wrong.length !== 1) throw new Error("The group photo gave another result, so the caption would be untrue.");
+  await say("Four faces found, and one wrong box on a hand. Tap it and remove it");
+  await sleep(1500);
+  await click(p.locator(".box").nth(wrong[0].i));
+  await sleep(500);
+  await click(p.locator("#bubble button").first());
+  await sleep(900);
   await click(p.locator("#preview"));
-  await sleep(2600);
+  await sleep(1800);
   await cdp.send("Page.stopScreencast");
 
   const end = now(), t0 = frames[0][0];
