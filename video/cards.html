@@ -46,3 +46,22 @@ window.words = ([big, line], lines, credit) => {
   $("#small").replaceChildren(...lines.map((l) => div(l)), div(credit, "credit"));
 };
 </script>
+<style>
+#net{position:absolute;inset:0 auto auto 0;width:1440px;height:720px;display:none;background:#fff;padding:44px 70px;color:#16181d}
+#net h1{margin:0 0 22px;font-size:40px;font-weight:720;letter-spacing:-1px}#net .n{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:26px}
+#net .n div{border:2px solid #dcdfe4;border-radius:10px;padding:14px 20px;font-size:21px;line-height:1.3}#net .n b{display:block;font-size:58px;line-height:1.1;font-weight:760}
+#net table{width:100%;border-collapse:collapse;font-size:21px;table-layout:fixed}#net td,#net th{text-align:left;padding:7px 10px;border-bottom:1px solid #e3e5e9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#net th{font-weight:650;color:#5a606b}#net th:first-child{width:110px}#net th:last-child{width:190px}
+</style>
+<div id="net"></div>
+<script>
+// Shows requests that were really recorded. Nothing here is written by hand.
+window.netlog = ({ total, outside, posts, body, rows }) => {
+  document.querySelector("#stage").style.display = "none"; document.querySelector("#cap").style.display = "none";
+  const n = document.querySelector("#net"), el = (t, text) => Object.assign(document.createElement(t), { textContent: text }), nums = el("div", ""), table = el("table", ""), head = el("tr", "");
+  nums.className = "n"; n.style.display = "block";
+  for (const [v, l] of [[total, "requests in all"], [outside, "to any other site"], [posts, "that send data (POST, PUT)"], [body, "bytes of data sent in them"]]) { const d = el("div", l); d.prepend(el("b", v)); nums.append(d); }
+  head.append(el("th", "Method"), el("th", "Address"), el("th", "Data sent")); table.append(head);
+  for (const r of rows) { const tr = el("tr", ""); tr.append(el("td", r.method), el("td", r.url), el("td", `${r.body} bytes`)); table.append(tr); }
+  n.replaceChildren(el("h1", "Every request the browser made during this video"), nums, table);
+};
+</script>
