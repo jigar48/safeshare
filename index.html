@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- The browser itself blocks any request to another site. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self' data: blob:; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Safeshare: hide what's private, share the rest</title>
+<meta name="description" content="Cover faces, names, addresses, numbers and codes in a photo, scan or PDF before you share it. The AI runs on your own device and the file never leaves it.">
+<meta name="theme-color" content="#ffffff">
+<meta name="referrer" content="no-referrer">
+<meta property="og:title" content="Safeshare">
+<meta property="og:description" content="Hide what's private. Share the rest. The AI runs on your own device.">
+<meta property="og:image" content="https://jigar48.github.io/safeshare/share.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="manifest" href="./site.webmanifest">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the tool</a>
+<header class="top">
+  <a class="brand" href="./" aria-label="Safeshare, start page"><img src="./icon.svg" alt="" width="30" height="30">Safeshare</a>
+  <a class="code" href="https://github.com/jigar48/safeshare">Code on GitHub</a>
+</header>
+<main id="main" tabindex="-1">
+  <section id="start">
+    <h1>Hide what's private.<br><span class="bar">Share the rest.</span></h1>
+    <p class="lead">Drop in a photo, scan or PDF. AI on your own device finds faces, names, numbers and codes, and covers them. The file never leaves your device.</p>
+    <div id="drop">
+      <p id="drop-text">Drop a file here, or paste one</p>
+      <div class="row">
+        <button id="choose" class="primary">Choose a file</button>
+        <button id="camera">Take a photo</button>
+      </div>
+      <p class="hint">JPG, PNG, WebP or PDF</p>
+    </div>
+    <p id="problem" role="alert" hidden></p>
+    <h2 id="try">No file at hand? Try one of these</h2>
+    <ul id="samples" aria-labelledby="try"></ul>
+    <div class="facts">
+      <div><h2>Nothing is sent</h2><p>There is no server, account or tracking. After the first visit, turn off your internet and it still works.</p></div>
+      <div><h2>Covered means gone</h2><p>Solid blocks replace the pixels. Hidden PDF text, GPS location and other hidden data are left out of the copy.</p></div>
+      <div><h2>You have the last word</h2><p>The AI misses things. <a href="https://github.com/jigar48/safeshare#measured-results">See how often</a>. Add, move or remove any box before you save.</p></div>
+    </div>
+  </section>
+  <section id="edit" hidden>
+    <div id="view">
+      <div class="bar-row">
+        <button id="add">Add a box</button>
+        <button id="undo" disabled>Undo</button>
+        <span class="grow"></span>
+        <button id="preview" aria-pressed="false">Preview</button>
+        <button id="again">New file</button>
+      </div>
+      <div id="pages"></div>
+    </div>
+    <aside id="side" aria-label="What was found">
+      <p id="status" role="status"></p>
+      <div id="working" hidden><div></div></div>
+      <p id="tip" class="hint" hidden>Tap the picture to add a box. Drag a box to move it, or pull a corner.</p>
+      <div id="kinds"></div>
+      <div class="save-row"><button id="save" class="primary" disabled>Check and save</button></div>
+    </aside>
+  </section>
+</main>
+<footer><span>Built by Jigar Prajapati</span><a href="https://jigar48.github.io/automatewithjigar">Portfolio</a><a href="https://www.linkedin.com/in/buildaiwith-jigar-prajapati/">LinkedIn</a><a href="https://github.com/jigar48/safeshare#credits">Credits</a></footer>
+<dialog id="check" aria-labelledby="check-title">
+  <h2 id="check-title">Look it over before you save</h2>
+  <p id="check-text"></p>
+  <div id="check-pages" tabindex="0" aria-label="The covered copy"></div>
+  <div class="row end"><button id="back">Keep editing</button><button id="done" class="primary">I checked it, save</button></div>
+</dialog>
+<input id="file" type="file" accept="image/*,application/pdf" hidden>
+<input id="shot" type="file" accept="image/*" capture="environment" hidden>
+<script type="module" src="./src/main.ts"></script>
+</body>
+</html>

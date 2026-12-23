@@ -1,0 +1,40 @@
+{
+  "name": "safeshare",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/assets.mjs && vite",
+    "build": "node scripts/assets.mjs && tsc --noEmit && vite build",
+    "preview": "vite preview --port 4173 --strictPort",
+    "test": "vitest run",
+    "test:browser": "node e2e/run.mjs",
+    "bench": "node bench/run.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/hanken-grotesk": "^5.3.1",
+    "onnxruntime-web": "^1.31.1",
+    "pdfjs-dist": "^6.5.438",
+    "zxing-wasm": "^3.1.9"
+  },
+  "devDependencies": {
+    "@faker-js/faker": "^10.6.0",
+    "@fontsource/caveat": "^5.3.1",
+    "@fontsource/courier-prime": "^5.3.1",
+    "@fontsource/eb-garamond": "^5.3.1",
+    "@fontsource/kalam": "^5.3.1",
+    "@fontsource/lato": "^5.3.1",
+    "@fontsource/merriweather": "^5.3.1",
+    "@fontsource/oswald": "^5.3.1",
+    "@fontsource/patrick-hand": "^5.3.1",
+    "@fontsource/roboto-condensed": "^5.3.1",
+    "@fontsource/space-mono": "^5.3.1",
+    "playwright": "^1.63.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2",
+    "word-list": "^4.1.0",
+    "zxcvbn": "^4.4.2"
+  }
+}

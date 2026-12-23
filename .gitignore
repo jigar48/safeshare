@@ -4,3 +4,4 @@ dist/
 *.log
 test-results/
 video/out/
+public/engine/
